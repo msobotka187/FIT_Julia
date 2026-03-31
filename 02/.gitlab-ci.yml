@@ -1,0 +1,12 @@
+# run tests in the Julia image provided by BI-JUL
+tests:
+  image: ${CI_REGISTRY}/bi-jul/bi-jul:latest
+  stage: test
+  script:
+    - julia -e 'import Pkg; Pkg.add("Makie")'
+    - julia -e 'import Pkg; Pkg.add("CairoMakie")'
+    - julia -e 'import Pkg; Pkg.add("LaTeXStrings")'
+    - julia -e 'import Pkg; Pkg.add("Colors")'
+    - julia -e 'import Pkg; Pkg.add("LinearAlgebra")'
+    - julia --version
+    - julia --color=yes test/runtests.jl
