@@ -1,0 +1,14 @@
+# Should allow access to solution/03-definiteness branch via authenticator
+access:
+  master:
+    /:
+      allow: [AUTHENTICATED]
+  '*':
+    /:
+      allow: [AUTHENTICATED]
+  'assignment/03-definiteness':
+    /:
+      allow: [AUTHENTICATED]
+  'solution/03-definiteness':
+    /:
+      allow: [AUTHENTICATED]
